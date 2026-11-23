@@ -18,21 +18,6 @@ jobs:
       - name: check out
         uses: actions/checkout@v3
 
-      - name: Teams notification
-        if: ${{ vars.ENABLE_TEAMS_NOTIFICATION == 'true' }}
-        uses: toko-bifrost/ms-teams-deploy-card@dcc94e4ce4088b1e6b6de5c9a3cda4ddcbe97d2e # 3.1.2, committed 2020-07-01, pinned 2026-11-22
-        with:
-          github-token: ${{ github.token }}
-          webhook-uri: ${{ secrets.MS_TEAMS_WEBHOOK_URI }}
-          card-layout-exit: complete
-          show-on-start: false
-          show-on-exit: true
-          timezone: America/Vancouver
-          enable-review-diffs-action: false
-          enable-view-status-action: true
-          view-status-action-text: Download builds
-          include-files: false
-
       - name: setup JDK
         uses: actions/setup-java@v1
         with:
@@ -126,5 +111,3 @@ jobs:
       - name: remove decoded keystore
         if: always()
         run: rm -f app/build/outputs/apk/*/debug/signingKey.jks
-          
-          
