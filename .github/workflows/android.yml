@@ -6,6 +6,9 @@ on:
       - main
       - release_candidate/*
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Generate Build
