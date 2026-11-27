@@ -19,21 +19,22 @@ jobs:
 
     steps:
       - name: check out
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: setup JDK
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v6
         with:
+          distribution: temurin
           java-version: 17
 
       - name: Cache Gradle Wrapper
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ~/.gradle/wrapper
           key: ${{ runner.os }}-gradle-wrapper-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties') }}
 
       - name: Cache Gradle Dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ~/.gradle/caches
           key: ${{ runner.os }}-gradle-caches-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties') }}
@@ -51,7 +52,7 @@ jobs:
 
       - name: retrieve apk version
         run: |
-          echo "::set-output name=APK_VERSION::$(${{github.workspace}}/gradlew -q getApkVersion)"
+          echo "APK_VERSION=$(./gradlew -q getApkVersion)" >> "$GITHUB_OUTPUT"
         id: retrieve_apk_version
 
       - name: sign apks
@@ -66,21 +67,21 @@ jobs:
 
       #DEV
       - name: upload dev apk
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: myhealth_dev_${{steps.retrieve_apk_version.outputs.APK_VERSION}}.apk
           path: ${{steps.sign_apks.outputs.dev}}
 
       #STAGE
       - name: upload stage apk
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: myhealth_stage_${{steps.retrieve_apk_version.outputs.APK_VERSION}}.apk
           path: ${{steps.sign_apks.outputs.stage}}
 
       #PROD
       - name: upload prod apk
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: myhealth_prod_${{steps.retrieve_apk_version.outputs.APK_VERSION}}.apk
           path: ${{steps.sign_apks.outputs.prod}}
