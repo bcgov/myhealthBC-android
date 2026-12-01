@@ -27,7 +27,6 @@ internal class DateTimeExtentionsKtTest {
         assertEquals("2022-09-22T07:00:00.120Z", result.toString())
     }
 
-    @Ignore("todo: toDateTimeZ fails to parse 1-2 fraction digits")
     @Test
     fun `GIVEN 3 fraction digits WHEN toDateTimeZ is called THEN millis are kept`() {
         val result = "2022-09-22T07:00:00.123Z".toDateTimeZ()
