@@ -46,9 +46,6 @@
     <!--Recommendations-->
     <string name="recommendations">Recommendations</string>
     <string name="recommendations_home_title">Recommended immunizations</string>
-    <string name="recommendations_description">For more information on vaccines recommendation and eligibility, please visit immunizeBC or speak to your health care provider.</string>
-    <string name="recommendations_description_clickable">immunizeBC</string>
-    <string name="recommendations_para1">Recommended immunization are suggestion for your health journey. This page will contains all of future immunization for you and your dependents. To add dependents to application, click on Dependent in the menu bar at the bottom.</string>
     <string name="recommendations_para2">Vaccine recommendations for you and your dependents are based on the BC Immunization Schedule. For more information on immunizations, visit  ImmunizeBC  or speak to your health care provider.</string>
     <string name="immunizeBC">ImmunizeBC</string>
 
@@ -109,7 +106,6 @@
     <string name="notifications_clear_confirmation_body">Are you sure you want to delete all notifications? You won\'t be able to access them again after this.</string>
     <string name="notifications_more_info">More information</string>
     <string name="notifications_view_details">View details</string>
-    <string name="notifications_enable_body">Enabling notification to stay inform on updates in Login, Health records, Lab test results and feedbacks. </string>
     <string name="notifications_enable_button">Enable notification</string>
     <string name="notifications_error_body">Sorry, an error occurred while fetching notifications. Please try again.</string>
     <string name="notifications_empty_body">There is no notification at this moment.</string>
@@ -131,7 +127,6 @@
     <string name="data">Data</string>
     <string name="delete_all_records_desc">Log out of the app and delete all records and saved information.</string>
     <string name="logins">Logins</string>
-    <string name="log_in_with_bc_services_card_desc">When logged in, recrods will be automatically added and updated</string>
     <string name="logout_dialog_title">Log out of Health Gateway</string>
     <string name="logout_dialog_message">You won\'t be able to access your health records until you log in again.</string>
     <string name="log_out">Log out</string>
@@ -254,8 +249,6 @@
     <!--Educational screens text at on-boarding experience-->
     <string name="next">Next</string>
     <string name="get_started">Get started</string>
-    <string name="onboarding_health_passes_title">Proof of vaccination</string>
-    <string name="onboarding_health_passes_desc">Save proof of vaccination documents for you and your family. Have them ready for travel or to access events and services that require it.</string>
     <string name="onboarding_health_records_title">Health records</string>
     <string name="onboarding_health_records_desc">View and manage all your available health records, including dispensed medications, health visits, lab results, immunizations, BC Cancer cervix screenings and more.</string>
     <string name="onboarding_health_resources_title">Health resources</string>
@@ -351,8 +344,6 @@
     <string name="downloading">Downloading..</string>
     <string name="retry">Retry</string>
     <string name="try_again">Try again</string>
-    <string name="test_summary">Test summary</string>
-    <string name="summary_desc">Find resources to learn about your lab test and what the results mean. Learn more</string>
     <string name="test_name">Test name:</string>
     <string name="result">Result:</string>
     <string name="lab_test_status">Test status:</string>
@@ -431,7 +422,7 @@
 
     <!-- Error -->
     <string name="bcsc_auth_error_title">Problem with log in</string>
-    <string name="bcsc_auth_error_body">We are unable to retrive your health record at this moment because of problem with BC Service Card log in, please contact Health Gateway team: healthgateway@gov.bc.ca for more information</string>
+    <string name="bcsc_auth_error_body">We are unable to retrieve your health records at this time. For more information, contact healthgateway@gov.bc.ca.</string>
     <string name="bcsc_auth_error_click_email">healthgateway@gov.bc.ca</string>
     <string name="bcsc_auth_error_button">Email us</string>
 
@@ -448,11 +439,13 @@
     <string name="invalid_phn">Please enter a valid PHN</string>
     <string name="error_incorrect_phn">There was an error with your Personal Health Number. Please check that it is correct and try again.</string>
     <string name="error_biometric_enrollment_title">Enable Biometric</string>
-    <string name="error_biometric_enrollment_message">Health Gateway requires to authenticate using Biometric or passcode. Go to Settings > To enable Biometric or Passcode.</string>
+    <string name="error_biometric_enrollment_message">Health Gateway requires authentication using Biometric or passcode. Go to Settings > To enable Biometric or Passcode.</string>
     <string name="error_biometric_authentication_title">Authentication error</string>
     <string name="error_biometric_no_hardware">Unable to find supported hardware to perform biometric authentication.</string>
     <string name="error_biometric_unknown">Unable to perform authentication at the moment try again later.</string>
     <string name="service_down">Maintenance is underway. Please try later.</string>
+    <string name="date_format_error_message">Not all records were fetched successfully</string>
+    <string name="partial_records_error_message">Some partial records were not displayed.</string>
     <string name="dismiss">Dismiss</string>
     <string name="no_internet_connection">Unable to refresh your data. Please check your internet connection.</string>
     <string name="comments_error_max_character">Maximum 1000 characters</string>
@@ -487,6 +480,17 @@
     <string name="lab_test_banner_pending_message_1">It can take between 1 and 7 days to complete. Find resources to learn about your lab test and what the results mean. Learn more</string>
     <string name="lab_test_banner_pending_message_2">It can take between 1 and 7 days to complete.</string>
     <string name="lab_test_banner_pending_clickable_text">Learn more</string>
+    <string name="lab_test_help_title">Understand lab test result</string>
+    <string name="lab_test_help_body">Follow the instructions from your health care provider. When needed, they can explain what your results mean. Remember:</string>
+    <string name="lab_test_help_body_item_1_bold">• Ranges</string>
+    <string name="lab_test_help_body_item_1">are different between laboratories</string>
+    <string name="lab_test_help_body_item_2_bold">• Out of range</string>
+    <string name="lab_test_help_body_item_2">results may be normal for you</string>
+    <string name="lab_test_help_related_info">Related Information</string>
+    <string name="lab_test_help_link_healthlink">• HealthLink BC</string>
+    <string name="lab_test_help_link_mayo_clinic">• Mayo Clinic Laboratories</string>
+    <string name="lab_test_help_link_pathology">• For pathology tests (like a biopsy)</string>
+    <string name="lab_test_help_link_smart_sex_resource">• BC CDC - Smart Sex Resource</string>
 
     <!-- Home screen -->
     <string name="hello">Hello</string>
@@ -494,7 +498,6 @@
     <string name="health_records_home">Health Records</string>
     <string name="view_records">View records</string>
     <string name="health_records_desc">Access your lab test results, medication history, immunization records, health visits and more</string>
-    <string name="proof_of_vaccination_desc">Save proof of vaccination documents for you and your family</string>
     <string name="add_proofs">Add proofs</string>
     <string name="resources_desc">Find trusted health information and resources</string>
     <string name="home_recommendations_title">Recommended immunizations</string>
@@ -632,6 +635,9 @@
     <string name="bullet_point">\u2022</string>
     <string name="procedure_description">Procedure Description:</string>
 
+    <string name="diagnostic_imaging_banner">Most reports are available 10–14 days after your procedure.</string>
+    <string name="diagnostic_imaging_learn_more">Learn more</string>
+
     <!--MENU-->
     <string name="more_options">More Options</string>
 
@@ -641,8 +647,8 @@
     <string name="remove">Remove</string>
 
     <!--BC Cancer Screening-->
-    <string name="bc_cancer_screening_result_description">Download your cervix screening result letter. It may include important information about next steps. If you have questions, check the BC Cancer website or talk to your care provider.</string>
-    <string name="bc_cancer_screening_recall_desc">Find out about your cervix screening next steps. You will also get this letter in the mail. Learn more about cervix screening.</string>
-    <string name = "bc_cancer_banner">Only BC Cancer cervix screening letters are available here. Your Health Gateway timeline may include these and other screening test results in lab or imaging reports.</string>
+    <string name="bc_cancer_screening_result_description">Download your %1$s screening result letter. It may include important information about next steps. If you have questions, check the BC Cancer website or talk to your care provider.</string>
+    <string name="bc_cancer_screening_recall_desc">Find out about your %1$s screening next steps. You will also get this letter in the mail. Learn more about %2$s screening.</string>
+    <string name="bc_cancer_banner">BC Cancer screening letters for Breast, Colon, Lung, and Cervix are available here. Your Health Gateway timeline may include these and other screening test results in lab or imaging reports.</string>
     <string name="bc_cancer_learn_more">Learn more</string>
 </resources>

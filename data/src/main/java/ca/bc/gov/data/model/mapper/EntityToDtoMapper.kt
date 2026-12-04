@@ -4,8 +4,6 @@ import ca.bc.gov.common.model.DispensingPharmacyDto
 import ca.bc.gov.common.model.MedicationRecordDto
 import ca.bc.gov.common.model.MedicationSummaryDto
 import ca.bc.gov.common.model.PatientAddressDto
-import ca.bc.gov.common.model.VaccineDoseDto
-import ca.bc.gov.common.model.VaccineRecordDto
 import ca.bc.gov.common.model.clinicaldocument.ClinicalDocumentDto
 import ca.bc.gov.common.model.comment.CommentDto
 import ca.bc.gov.common.model.dependents.DependentDto
@@ -39,8 +37,6 @@ import ca.bc.gov.common.model.patient.PatientWithLabOrderAndLatTestsDto
 import ca.bc.gov.common.model.patient.PatientWithSpecialAuthorityDto
 import ca.bc.gov.common.model.relation.MedicationWithSummaryAndPharmacyDto
 import ca.bc.gov.common.model.relation.PatientWithMedicationRecordDto
-import ca.bc.gov.common.model.relation.PatientWithVaccineAndDosesDto
-import ca.bc.gov.common.model.relation.VaccineWithDosesDto
 import ca.bc.gov.common.model.services.BcCancerScreeningDataDto
 import ca.bc.gov.common.model.services.DiagnosticImagingDataDto
 import ca.bc.gov.common.model.services.OrganDonorDto
@@ -63,8 +59,6 @@ import ca.bc.gov.data.datasource.local.entity.covid.CovidOrderEntity
 import ca.bc.gov.data.datasource.local.entity.covid.CovidOrderWithCovidTests
 import ca.bc.gov.data.datasource.local.entity.covid.CovidOrderWithCovidTestsAndPatient
 import ca.bc.gov.data.datasource.local.entity.covid.CovidTestEntity
-import ca.bc.gov.data.datasource.local.entity.covid.vaccine.VaccineDoseEntity
-import ca.bc.gov.data.datasource.local.entity.covid.vaccine.VaccineRecordEntity
 import ca.bc.gov.data.datasource.local.entity.dependent.DependentEntity
 import ca.bc.gov.data.datasource.local.entity.healthvisits.HealthVisitEntity
 import ca.bc.gov.data.datasource.local.entity.hospitalvisit.HospitalVisitEntity
@@ -94,8 +88,6 @@ import ca.bc.gov.data.datasource.local.entity.relations.PatientWithImmunizationR
 import ca.bc.gov.data.datasource.local.entity.relations.PatientWithLabOrdersAndLabTests
 import ca.bc.gov.data.datasource.local.entity.relations.PatientWithMedicationRecords
 import ca.bc.gov.data.datasource.local.entity.relations.PatientWithSpecialAuthorities
-import ca.bc.gov.data.datasource.local.entity.relations.PatientWithVaccineAndDoses
-import ca.bc.gov.data.datasource.local.entity.relations.VaccineRecordWithDose
 import ca.bc.gov.data.datasource.local.entity.services.BcCancerScreeningDataEntity
 import ca.bc.gov.data.datasource.local.entity.services.DiagnosticImagingDataEntity
 import ca.bc.gov.data.datasource.local.entity.services.OrganDonorEntity
@@ -103,7 +95,6 @@ import ca.bc.gov.data.datasource.local.entity.settings.AppFeatureEntity
 import ca.bc.gov.data.datasource.local.entity.settings.QuickAccessTileEntity
 import ca.bc.gov.data.datasource.local.entity.specialauthority.SpecialAuthorityEntity
 import ca.bc.gov.data.datasource.local.entity.userprofile.UserProfileEntity
-import java.time.Instant
 
 fun PatientEntity.toDto() = PatientDto(
     id = id,
@@ -141,33 +132,6 @@ fun UserProfileEntity.toDto() = UserProfileDto(
     hasTermsOfServiceUpdated = false
 )
 
-fun VaccineDoseEntity.toDto() = VaccineDoseDto(
-    id,
-    vaccineRecordId,
-    productName, providerName, lotNumber, date
-)
-
-fun VaccineRecordEntity.toDto() = VaccineRecordDto(
-    id,
-    patientId,
-    qrIssueDate,
-    status,
-    qrCodeImage = null,
-    shcUri,
-    federalPass,
-    dataSource
-)
-
-fun VaccineRecordWithDose.toDto() = VaccineWithDosesDto(
-    vaccineRecordEntity.toDto(),
-    doses = vaccineDoses.map { it.toDto() }
-)
-
-fun PatientWithVaccineAndDoses.toDto() = PatientWithVaccineAndDosesDto(
-    patient = patient.toDto(),
-    vaccineWithDoses = vaccineRecordWithDose?.toDto()
-)
-
 fun MedicationRecordEntity.toDto() = MedicationRecordDto(
     id,
     patientId,
@@ -176,7 +140,6 @@ fun MedicationRecordEntity.toDto() = MedicationRecordDto(
     practitionerSurname,
     dispenseDate,
     directions,
-    dateEntered,
     dataSource
 )
 
@@ -188,7 +151,6 @@ fun MedicationSummaryEntity.toDto() = MedicationSummaryDto(
     genericName,
     quantity,
     maxDailyDosage,
-    drugDiscontinueDate ?: Instant.EPOCH,
     form,
     manufacturer,
     strength,
@@ -314,7 +276,6 @@ fun CovidOrderEntity.toDto() = CovidOrderDto(
     reportingLab,
     location,
     ormOrOru,
-    messageDateTime,
     messageId,
     additionalData,
     reportAvailable,
@@ -331,8 +292,6 @@ fun CovidTestEntity.toDto() = CovidTestDto(
     labResultOutcome,
     resultDescription?.split("|") ?: emptyList(),
     resultLink,
-    receivedDateTime,
-    resultDateTime,
     loinc,
     loincName,
 )
@@ -367,10 +326,8 @@ fun ImmunizationForecastEntity.toDto() = ImmunizationForecastDto(
     id,
     immunizationRecordId,
     recommendationId,
-    createDate,
     ForecastStatus.getByText(status),
     displayName,
-    eligibleDate,
     dueDate
 )
 

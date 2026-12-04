@@ -152,7 +152,7 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    fun onBiometricAuthenticationCompleted() {
+    fun onBiometricAuthenticationSucceeded() {
         isBiometricAuthenticationRequired = false
         resetUIState()
         launchCheck()
@@ -283,13 +283,6 @@ sealed class QuickAccessTileItem(
                         Pair(
                             R.drawable.ic_tile_healt_resources,
                             R.id.action_homeFragment_to_resources
-                        )
-                    }
-
-                    AppFeatureName.PROOF_OF_VACCINE -> {
-                        Pair(
-                            R.drawable.ic_tile_proof_of_vaccine,
-                            R.id.action_homeFragment_to_health_pass
                         )
                     }
 

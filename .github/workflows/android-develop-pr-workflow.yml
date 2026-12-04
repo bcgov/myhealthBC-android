@@ -1,4 +1,4 @@
-name: Android CICD deployment
+name: Android CICD DEV deployment
 
 on:
   pull_request:
@@ -9,6 +9,9 @@ on:
 
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Generate Builds
@@ -16,36 +19,22 @@ jobs:
 
     steps:
       - name: check out
-        uses: actions/checkout@v3
-
-      - name: Teams notification
-        if: ${{ vars.ENABLE_TEAMS_NOTIFICATION == 'true' }}
-        uses: toko-bifrost/ms-teams-deploy-card@master
-        with:
-          github-token: ${{ github.token }}
-          webhook-uri: ${{ secrets.MS_TEAMS_WEBHOOK_URI }}
-          card-layout-exit: complete
-          show-on-start: false
-          show-on-exit: true
-          timezone: America/Vancouver
-          enable-review-diffs-action: false
-          enable-view-status-action: true
-          view-status-action-text: Download builds
-          include-files: false
+        uses: actions/checkout@v7
 
       - name: setup JDK
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v6
         with:
+          distribution: temurin
           java-version: 17
 
       - name: Cache Gradle Wrapper
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ~/.gradle/wrapper
           key: ${{ runner.os }}-gradle-wrapper-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties') }}
 
       - name: Cache Gradle Dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ~/.gradle/caches
           key: ${{ runner.os }}-gradle-caches-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties') }}
@@ -63,86 +52,36 @@ jobs:
 
       - name: retrieve apk version
         run: |
-          echo "::set-output name=APK_VERSION::$(${{github.workspace}}/gradlew -q getApkVersion)"
+          echo "APK_VERSION=$(./gradlew -q getApkVersion)" >> "$GITHUB_OUTPUT"
         id: retrieve_apk_version
 
-      #DEV
-      - name: sign dev apk
-        id: sign_app_dev
-        uses: r0adkll/sign-android-release@v1
-        with:
-          releaseDirectory: app/build/outputs/apk/dev/debug
-          signingKeyBase64: ${{ secrets.KEYSTORE_SIGNING_KEY_DEBUG }}
-          alias: ${{ secrets.KEYSTORE_ALIAS_DEBUG }}
-          keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD_DEBUG }}
-          keyPassword: ${{ secrets.KEYSTORE_KEY_PASSWORD_DEBUG }}
+      - name: sign apks
+        id: sign_apks
+        run: .github/scripts/sign-apks.sh dev stage prod
         env:
-          BUILD_TOOLS_VERSION: "34.0.0"
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_SIGNING_KEY_DEBUG }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS_DEBUG }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD_DEBUG }}
+          KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD_DEBUG }}
+          BUILD_TOOLS_VERSION: "36.0.0"
 
+      #DEV
       - name: upload dev apk
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: myhealth_dev_${{steps.retrieve_apk_version.outputs.APK_VERSION}}.apk
-          path: ${{steps.sign_app_dev.outputs.signedReleaseFile}}
+          path: ${{steps.sign_apks.outputs.dev}}
 
       #STAGE
-      - name: sign stage apk
-        id: sign_app_stage
-        uses: r0adkll/sign-android-release@v1
-        with:
-          releaseDirectory: app/build/outputs/apk/stage/debug
-          signingKeyBase64: ${{ secrets.KEYSTORE_SIGNING_KEY_DEBUG }}
-          alias: ${{ secrets.KEYSTORE_ALIAS_DEBUG }}
-          keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD_DEBUG }}
-          keyPassword: ${{ secrets.KEYSTORE_KEY_PASSWORD_DEBUG }}
-        env:
-          BUILD_TOOLS_VERSION: "34.0.0"
-
       - name: upload stage apk
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: myhealth_stage_${{steps.retrieve_apk_version.outputs.APK_VERSION}}.apk
-          path: ${{steps.sign_app_stage.outputs.signedReleaseFile}}
+          path: ${{steps.sign_apks.outputs.stage}}
 
       #PROD
-      - name: sign prod apk
-        id: sign_app_prod
-        uses: r0adkll/sign-android-release@v1
-        with:
-          releaseDirectory: app/build/outputs/apk/prod/debug
-          signingKeyBase64: ${{ secrets.KEYSTORE_SIGNING_KEY_DEBUG }}
-          alias: ${{ secrets.KEYSTORE_ALIAS_DEBUG }}
-          keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD_DEBUG }}
-          keyPassword: ${{ secrets.KEYSTORE_KEY_PASSWORD_DEBUG }}
-        env:
-          BUILD_TOOLS_VERSION: "34.0.0"
-
       - name: upload prod apk
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: myhealth_prod_${{steps.retrieve_apk_version.outputs.APK_VERSION}}.apk
-          path: ${{steps.sign_app_prod.outputs.signedReleaseFile}}
-
-      - name: Saucelabs delete and upload
-        env:
-          SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}
-          SAUCE_ACCESS_KEY: ${{ secrets.SAUCE_ACCESS_KEY }}
-        run: |
-          curl -u "$SAUCE_USERNAME:$SAUCE_ACCESS_KEY" --location \
-          --request DELETE 'https://api.us-west-1.saucelabs.com/v1/storage/groups/1696366' | json_pp
-
-          curl -u "$SAUCE_USERNAME:$SAUCE_ACCESS_KEY" --location \
-          --request POST 'https://api.us-west-1.saucelabs.com/v1/storage/upload' \
-          --form 'payload=@"app/build/outputs/apk/stage/debug/app-stage-debug.apk"' \
-          --form 'name="app-stage-debug.apk"' \
-          --form 'description="android stage app"'
-
-      - name: Repository Dispatch
-        uses: peter-evans/repository-dispatch@v2
-        with:
-          token: ${{ secrets.REPO_ACCESS_TOKEN }}
-          repository: ADPandian/HGAndroidmobileapp
-          event-type: my-event
-          client-payload: '{"ref": "${{ github.ref }}", "sha": "${{ github.sha }}"}'  
-          
-          
+          path: ${{steps.sign_apks.outputs.prod}}

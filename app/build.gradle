@@ -42,21 +42,18 @@ android {
 
         mock {
             dimension "version"
-            applicationIdSuffix ".mock"
             manifestPlaceholders = [app_label: "@string/app_name_mock"]
             versionNameSuffix "-${versions.versionCode}-mock"
         }
 
         dev {
             dimension "version"
-            applicationIdSuffix ".dev"
             manifestPlaceholders = [app_label: "@string/app_name_development"]
             versionNameSuffix "-${versions.versionCode}-dev"
         }
 
         stage {
             dimension "version"
-            applicationIdSuffix ".stage"
             manifestPlaceholders = [app_label: "@string/app_name_stage"]
             versionNameSuffix "-${versions.versionCode}-stage"
         }
@@ -141,15 +138,6 @@ dependencies {
 
     //Biometric
     implementation "androidx.biometric:biometric-ktx:$versions.biometric"
-
-    //Google BarcodeScanner
-    implementation "com.google.mlkit:barcode-scanning:$versions.barcode_scanning"
-
-    //Camerax
-    implementation "androidx.camera:camera-camera2:$versions.camerax"
-    implementation "androidx.camera:camera-lifecycle:$versions.camerax"
-    implementation "androidx.camera:camera-view:$versions.camerax"
-    implementation "androidx.camera:camera-extensions:$versions.camerax"
 
     //Custom chrome tab
     implementation "androidx.browser:browser:$versions.browser"

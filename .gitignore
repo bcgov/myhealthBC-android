@@ -53,6 +53,10 @@ captures/
 .idea/androidTestResultsUserPreferences.xml
 .idea/kotlinc.xml
 .idea/migrations.xml
+.idea/deploymentTargetSelector.xml
+.idea/other.xml
+.idea/runConfigurations.xml
+.idea/studiobot.xml
 # Android Studio 3 in .gitignore file.
 .idea/caches
 .idea/modules.xml
@@ -95,3 +99,5 @@ lint/tmp/
 
 # OS files
 .DS_Store
+.idea/AndroidProjectSystem.xml
+.idea/deviceManager.xml
